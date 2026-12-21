@@ -14,9 +14,19 @@ Saliva is a mix of epithelial and immune cells, and the mix differs from child t
 - Reference-based deconvolution to estimate each sample's immune cell fraction from methylation.
 - Three scenarios with 300 simulated studies each: no true effect with confounding, a true effect of 0.3 years per SD of stress with confounding, and a true effect without confounding. Each is analyzed with and without adjusting for the estimated cell fraction.
 
+## Added contribution
+
+The notebook also compares three ways to handle cell composition as confounding gets stronger, using the false positive rate when there is no true effect: no adjustment, adjustment for the estimated immune cell fraction, and a clock trained on samples with varied cell mixes. It also includes a small reusable function, `composition_check`, that tests whether age acceleration is correlated with estimated cell composition and warns when adjustment is needed.
+
 ## Results
 
 With no true effect but confounding, the unadjusted model found a significant stress effect in 99.7% of studies (a false positive). After adjusting for the estimated cell fraction, the rate fell to 7.0%, close to the expected 5%. With a true effect and confounding, the unadjusted estimate was biased down (0.20 years per SD against a true 0.30), and the adjusted estimate was close to the truth (0.28). Without confounding, both models agreed (0.29).
+
+Across confounding strengths, the unadjusted false positive rate rose from about 6% to 100%. Adjusting for the estimated cell fraction kept it between 3% and 5% throughout. The clock trained on varied cell mixes helped but was not enough, with the rate reaching 20% at the strongest confounding. In an example run, `composition_check` flagged the confounded study (r = -0.37) and not the unconfounded one (r = -0.10).
+
+## Why it matters
+
+Studies that link early adversity to epigenetic age in children often use saliva because it is easy to collect in community settings, including rural and low-income ones. If cell composition is not handled, such studies can report associations that come from the sample type and not from biology. Adjusting for estimated cell fraction is a cheap step that removed the bias here, and the diagnostic gives researchers a quick way to see whether they need it.
 
 ## Files
 
